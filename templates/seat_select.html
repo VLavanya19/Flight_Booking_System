@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Seat</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 60px);
+            gap: 12px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .seat {
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* AVAILABLE SEAT */
+        .available {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        /* BOOKED / LOCKED SEAT */
+        .booked {
+            background-color: #E53935;
+            color: white;
+            cursor: not-allowed;
+        }
+
+        /* SELECTED SEAT */
+        input[type="radio"]:checked + label {
+            background-color: #FF9800;
+            color: white;
+        }
+
+        button {
+            padding: 8px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Select Seat for {{ flight.flight_name }}</h2>
+
+{% if error %}
+    <p style="color:red; text-align:center;">{{ error }}</p>
+{% endif %}
+
+<form method="post">
+{% csrf_token %}
+
+<div class="seat-grid">
+    {% for seat in seats %}
+        <input
+            type="radio"
+            name="seat"
+            id="seat{{ seat.seat_number }}"
+            value="{{ seat.seat_number }}"
+            {% if seat.is_booked %}disabled{% endif %}
+            hidden
+        >
+
+        <label
+            for="seat{{ seat.seat_number }}"
+            class="seat {% if seat.is_booked %}booked{% else %}available{% endif %}">
+            {{ seat.seat_number }}
+        </label>
+    {% endfor %}
+</div>
+
+<br>
+
+<center>
+    <button type="submit">Confirm Seat</button>
+</center>
+
+</form>
+
+</body>
+</html>

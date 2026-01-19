@@ -1,0 +1,35 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<div class="history">
+
+    <h1>Deleted History</h1>
+
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'restoreall' %}" class="btn btn-primary">RESTORE_ALL</a>
+        <a href="{% url 'deleteall' %}" class="btn btn-danger">DELETE_ALL</a>
+    </div>
+
+    {% for i in data %}
+    <div class="history-card">
+
+        <p><b>ID:</b> {{ i.id }}</p>
+        <p><b>Your Name:</b> {{ i.your_name }}</p>
+        <p><b>Email:</b> {{ i.email }}</p>
+        <p><b>Adhar Number:</b> {{ i.adhar_number }}</p>
+        <p><b>Phone Number:</b> {{ i.phone_number }}</p>
+        <p><b>Age:</b> {{ i.age }}</p>
+        <p><b>Seat Class:</b> {{ i.seat_class }}</p>
+        <p><b>Seat Number:</b> {{ i.seat_number }}</p>
+
+        <a href="{% url 'restore' i.id %}" class="btn btn-success">RESTORE</a>
+
+        <hr>
+    </div>
+    {% empty %}
+        <p style="text-align:center;">No deleted history found</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

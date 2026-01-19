@@ -1,0 +1,26 @@
+<nav class="no-print">
+  <div class="logo">
+    <h1>Flight Booking System</h1>
+
+    <div class="links">
+      {% if request.user.is_authenticated %}
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'booking' %}">Booking</a>
+        <a href="{% url 'history' %}">History</a>
+        <a href="{% url 'contactus' %}">Contact Us</a>
+        <a href="{% url 'about' %}">About</a>
+
+        
+        <a href="{% url 'profile' %}" class="profile-link">
+          👤 {{ request.user.first_name|default:request.user.username }}
+        </a>
+
+        <a href="{% url 'logout_' %}">Logout</a>
+      {% else %}
+        <a href="{% url 'login_' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+

@@ -1,0 +1,46 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<!-- ================= SEARCH BOX ================= -->
+<div class="search-container">
+    <form method="get">
+        <label>FROM</label>
+        <input type="text" name="a" placeholder="Enter departure">
+
+        <label>TO</label>
+        <input type="text" name="b" placeholder="Enter destination">
+
+        <input type="submit" value="Search Flights">
+    </form>
+</div>
+
+<!-- ================= FLIGHTS ================= -->
+<div class="home">
+    {% if data %}
+        <div class="flight-row">
+            {% for i in data %}
+                <div class="flight-card">
+                    <h4><b>ID:</b> {{ i.id }}</h4>
+                    <h4><b>Company:</b> {{ i.flight_company }}</h4>
+                    <h4><b>Name:</b> {{ i.flight_name }}</h4>
+                    <h4><b>Flight Number:</b> {{ i.flight_number }}</h4>
+                    <h4><b>From:</b> {{ i.departure }}</h4>
+                    <h4><b>To:</b> {{ i.destination }}</h4>
+                    <h4><b>Date:</b> {{ i.date }}</h4>
+                    <h4><b>Price:</b> ₹{{ i.price }}</h4>
+                    <h4><b>Time:</b> {{ i.time }}</h4>
+
+                    <!-- ✅ CORRECT BUTTON -->
+                    <a class="book-btn" href="{% url 'seat_selection' i.id %}">
+                        BOOK NOW
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <h4 style="color:red; text-align:center;">No Flights Available</h4>
+    {% endif %}
+</div>
+
+{% endblock content %}
+

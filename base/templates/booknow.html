@@ -1,0 +1,68 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<a href="{% url 'home' %}" class="back-link">⬅ Back</a>
+
+<h1 class="page-title">Plane Ticket Booking Form</h1>
+
+<div class="booking-layout">
+
+    <!-- ================= FLIGHT DETAILS CARD ================= -->
+    <div class="flight-card">
+        <h3>Flight Details</h3>
+
+        <div class="flight-info">
+            <p><span>ID:</span> {{ flight.id }}</p>
+            <p><span>Company:</span> {{ flight.flight_company }}</p>
+            <p><span>Name:</span> {{ flight.flight_name }}</p>
+            <p><span>Flight Number:</span> {{ flight.flight_number }}</p>
+            <p><span>From:</span> {{ flight.departure }}</p>
+            <p><span>To:</span> {{ flight.destination }}</p>
+            <p><span>Date:</span> {{ flight.date }}</p>
+            <p><span>Time:</span> {{ flight.time }}</p>
+            <p class="price"><span>Price:</span> ₹{{ flight.price }}</p>
+        </div>
+    </div>
+
+    <!-- ================= PASSENGER FORM ================= -->
+    <div class="passenger-details">
+        <h3>Passenger Details</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Your Name</label>
+            <input type="text" name="name_attr" required>
+
+            <label>Email</label>
+            <input type="email" name="email_attr" required>
+
+            <label>Aadhaar Number</label>
+            <input type="text" name="adhar_attr" required>
+
+            <label>Phone Number</label>
+            <input type="number" name="number_attr" required>
+
+            <label>Age</label>
+            <input type="number" name="age_attr" required>
+
+            <label>Seat Class</label>
+            <div class="select-wrapper">
+                <select name="seat_class_attr" required>
+                    <option value="" disabled selected>-- Select Seat Class --</option>
+                    <option value="Economy">Economy</option>
+                    <option value="Business">Business</option>
+                </select>
+            </div>
+
+            <label>Seat Number</label>
+            <input type="text" name="seat_number_attr" value="{{ seat }}" readonly>
+
+            <input type="submit" value="Book Ticket" class="btn-submit">
+        </form>
+    </div>
+
+</div>
+
+{% endblock content %}

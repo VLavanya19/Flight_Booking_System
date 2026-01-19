@@ -1,0 +1,36 @@
+{% extends 'main.html' %}
+{% block content %}
+<h1> REGISTRATION FORM</h1>
+<center>
+
+        {% if username_taken %}
+
+                    <h2 style="color: red;">username already taken !!! please try with different username</h2>
+
+        {% endif %}
+
+
+
+<form action="" method="POST">
+    {% csrf_token %}
+    <label for="">FIREST_NAME</label>
+    <input type="text" placeholder="Enter your first_name" name="first_name"><br>
+
+    <label for="">LAST_NAME</label>
+    <input type="text" placeholder="Enter your last_name" name="last_name"><br>
+
+    <label for="">EMAIL</label>
+    <input type="text" placeholder="Enter your email" name="email"><br>
+
+    <label for="">USERNAME</label>
+    <input type="text" placeholder="Enter your username" name="username"><br>
+
+    <label for="">PASSWORD</label>
+    <input type="password" placeholder="Enter your password" name="password"><br>
+
+    <input type="submit" >
+
+
+</form>
+</center>
+{% endblock content  %}

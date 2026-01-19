@@ -1,0 +1,39 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<div class="profile-container">
+    <h1>My Profile</h1>
+
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="avatar">
+                {{ request.user.first_name|slice:":1"|upper }}
+            </div>
+            <div>
+                <h2>{{ request.user.first_name }} {{ request.user.last_name }}</h2>
+                <p class="username">@{{ request.user.username }}</p>
+            </div>
+        </div>
+
+        <div class="profile-details">
+            <div class="detail-row">
+                <span>Email</span>
+                <strong>{{ request.user.email|default:"Not provided" }}</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Status</span>
+                <strong class="status-active">Authenticated</strong>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <a href="{% url 'update_password' %}" class="btn-primary">
+                Update Password
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+

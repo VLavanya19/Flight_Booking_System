@@ -1,0 +1,33 @@
+{% extends 'main.html' %}
+{% block content %}
+<h1>UPDATE THE FORM </h1>
+<a href="{% url 'home' %}">BACK</a>
+
+<form action="" method="POST">
+  {% csrf_token %}
+  <label for="">Your_NAME</label>
+  <input type="text" placeholder="Enter your name" name="name_attr" value="{{update.your_name}}">
+
+  <label for="">Email</label>
+  <input type="email" placeholder="Enter your email" name="email_attr" value="{{update.email}}">
+
+  <label for="">Adhar_Number</label>
+  <input type="text" placeholder="Enter your adhar_number" name="adhar_attr"  value="{{update.adhar_number}}">
+
+  <label for="">Phone_Number</label>
+  <input type="number" placeholder="Enter your Phone_Number" name="number_attr"  value="{{update.phone_number}}">
+
+  <label for="">AGE</label>
+  <input type="number" placeholder="Enter your age" name="age_attr"  value="{{update.age}}">
+
+  <label for="">Seat_class</label>
+  <input type="text" placeholder="Enter your Seat_class" name="seat_class_attr"  value="{{update.seat_class}}">
+
+  <label for="">Seat_Number</label>
+  <input type="text" placeholder="Enter your Seat_Number" name="seat_number_attr"  value="{{update.seat_number}}">
+
+  <input type="submit" value="Book Ticket">
+
+</form>
+
+{% endblock content %}

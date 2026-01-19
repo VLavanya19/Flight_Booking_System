@@ -1,0 +1,18 @@
+{% extends 'main.html' %}
+{% block content %}
+<div class="booking">
+<h1> Passengers Details</h1>
+{% for i in data %}
+<h4>{{i.id}}</h4>
+<h4>YOUR_NAME:{{i.your_name}}</h4>
+<h4>EMAIL:{{i.email}}</h4>
+<h4>Adhar_Number:{{i.adhar_number}}</h4>
+<h4>PHONE_NO:{{i.phone_number}}</h4>
+<h4>AGE:{{i.age}}</h4>
+<h4>SEAT_CLASS:{{i.seat_class}}</h4>
+<h4>SEAT_NUMBER:{{i.seat_number}}</h4>
+<a href="{% url 'update' i.id %}">UPDATE</a>
+<a href="{% url 'delete' i.id %}">DELETE</a><hr>
+</div>
+{% endfor %}
+{% endblock content %}
